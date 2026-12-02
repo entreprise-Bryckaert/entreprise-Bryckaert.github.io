@@ -1,0 +1,409 @@
+/* =====================================================================
+ *  company.css : styles propres au site entreprise
+ * =====================================================================
+ *  Chargé APRÈS style.css (repris tel quel du site CV). On garde la même
+ *  charte : bleu #0563bb, texte #45505b, texte secondaire #728394.
+ *  Thème sombre : chaque bloc a sa version html[data-theme="dark"] juste
+ *  en dessous (mêmes couleurs que la section « THÈME SOMBRE » de style.css).
+ *
+ *  Sommaire : MENU, HERO, SERVICES, MÉTHODE, À PROPOS, CONTACT,
+ *  INFORMATIONS DE L'ENTREPRISE, FOOTER
+ * ===================================================================== */
+
+/* ===== MENU ===== */
+/* Logo « B » à la place de l'icône Accueil */
+.company-nav-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex: 0 0 24px;
+  margin-left: -2px;
+}
+
+/* ===== HERO ===== */
+/* Ligne « FREELANCE IT · AVIGNON & À DISTANCE » sous le nom */
+#hero .company-hero-kicker {
+  margin: 15px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#hero .company-hero-kicker span {
+  color: #0563bb;
+  letter-spacing: 2px;
+}
+
+#hero .company-hero-tagline {
+  font-size: 18px;
+  color: #728394;
+  margin-top: 18px;
+}
+
+/* Les deux boutons du hero : espacement un peu plus serré que le CV */
+#hero .btn-oval:first-of-type {
+  margin-top: 36px;
+  width: fit-content;
+  min-width: 215px;
+}
+
+@media (max-width: 992px) {
+  #hero .btn-oval {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #hero .company-hero-kicker {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+}
+
+/* ===== SERVICES ===== */
+.company-service-card {
+  border: 0;
+  border-top: 3px solid #0563bb;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(69, 80, 91, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.company-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(69, 80, 91, 0.14);
+}
+
+.company-service-card .card-body {
+  padding: 36px 28px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.company-service-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #eef7ff;
+  color: #0563bb;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.company-service-card:hover .company-service-icon {
+  background: #0563bb;
+  color: #fff;
+}
+
+.company-service-card .card-title {
+  color: #45505b;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+
+.company-service-card .card-text {
+  color: #728394;
+  font-size: 15px;
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+/* Mots-clés en bas de carte */
+.company-tags {
+  list-style: none;
+  padding: 0;
+  margin: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.company-tags li {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0563bb;
+  background: #eef7ff;
+  border-radius: 50px;
+  padding: 4px 10px;
+}
+
+html[data-theme="dark"] .company-service-card {
+  background: #17212d;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .company-service-card .card-title {
+  color: #eef2f6;
+}
+
+html[data-theme="dark"] .company-service-card .card-text {
+  color: #9aa8b6;
+}
+
+html[data-theme="dark"] .company-service-icon,
+html[data-theme="dark"] .company-tags li {
+  background: #1e2a38;
+  color: #5aa3ea;
+}
+
+html[data-theme="dark"] .company-service-card:hover .company-service-icon {
+  background: #0563bb;
+  color: #fff;
+}
+
+/* ===== MÉTHODE ===== */
+.company-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.company-step {
+  height: 100%;
+  position: relative;
+  padding: 28px 24px 24px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(69, 80, 91, 0.06);
+}
+
+.company-step-num {
+  display: block;
+  font-family: "Poppins", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: #0563bb;
+  opacity: 0.25;
+  margin-bottom: 12px;
+}
+
+.company-step h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #45505b;
+  margin-bottom: 8px;
+}
+
+.company-step p {
+  font-size: 15px;
+  color: #728394;
+  margin: 0;
+}
+
+/* Petite flèche entre les étapes, sur grand écran */
+@media (min-width: 992px) {
+  .company-steps li:not(:last-child) .company-step::after {
+    content: "\F285"; /* bi-chevron-right */
+    font-family: "bootstrap-icons";
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0563bb;
+    opacity: 0.5;
+    font-size: 18px;
+    z-index: 1;
+  }
+}
+
+html[data-theme="dark"] .company-step {
+  background: #17212d;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .company-step h3 {
+  color: #eef2f6;
+}
+
+html[data-theme="dark"] .company-step p {
+  color: #9aa8b6;
+}
+
+html[data-theme="dark"] .company-step-num {
+  color: #5aa3ea;
+  opacity: 0.45;
+}
+
+/* ===== À PROPOS ===== */
+.company-logos-label {
+  margin: 18px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #728394;
+}
+
+.company-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Logos sur pastille blanche (lisibles aussi en thème sombre) */
+.company-logos img {
+  height: 56px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #e6e9ec;
+  border-radius: 8px;
+}
+
+html[data-theme="dark"] .company-logos img {
+  border-color: #2a3746;
+}
+
+html[data-theme="dark"] .company-logos-label {
+  color: #9aa8b6;
+}
+
+/* ===== CONTACT ===== */
+/* Bandeau d'appel à l'action */
+.company-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 32px 36px;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(120deg, #0563bb 0%, #1d7fd8 100%);
+  box-shadow: 0 12px 28px rgba(5, 99, 187, 0.25);
+}
+
+.company-cta h3 {
+  color: #fff !important;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.company-cta p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.company-cta-btn {
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0563bb !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .company-cta {
+    padding: 24px 20px;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* ===== INFORMATIONS DE L'ENTREPRISE ===== */
+.company-info-item {
+  text-align: center;
+  padding: 28px 20px 22px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(69, 80, 91, 0.06);
+}
+
+.company-info-item i {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 22px;
+  color: #0563bb;
+  background: #eef7ff;
+}
+
+.company-info-item h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #728394;
+  margin-bottom: 6px;
+}
+
+.company-info-item p {
+  font-size: 16px;
+  font-weight: 600;
+  color: #45505b;
+  margin: 0;
+}
+
+html[data-theme="dark"] .company-info-item {
+  background: #17212d;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .company-info-item i {
+  background: #1e2a38;
+  color: #5aa3ea;
+}
+
+html[data-theme="dark"] .company-info-item h3 {
+  color: #9aa8b6;
+}
+
+html[data-theme="dark"] .company-info-item p {
+  color: #d5dde5;
+}
+
+/* ===== FOOTER ===== */
+.company-footer {
+  font-style: normal;
+}
+
+/* Ligne des coordonnées (e-mail, téléphone, localisation) */
+.company-footer-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 36px;
+  font-size: 14px;
+}
+
+.company-footer-contact i {
+  color: #0563bb;
+  margin-right: 6px;
+}
+
+.company-footer-contact strong {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+html[data-theme="dark"] .company-footer-contact i {
+  color: #5aa3ea;
+}
+
+@media (min-width: 992px) {
+  .company-footer {
+    padding-left: 100px !important;
+  }
+}
+
+html[data-theme="dark"] #footer.company-footer {
+  background: #17212d;
+  color: #9aa8b6;
+}

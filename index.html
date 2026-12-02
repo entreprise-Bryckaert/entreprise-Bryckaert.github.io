@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="fr">
+  <!--
+   ======================================================================
+    index.html : site de l'entreprise (une seule page)
+   ======================================================================
+    Ordre de la page : menu latéral, accueil (hero), Services, Méthode,
+    À propos (pourquoi moi), Réalisations,
+    Informations de l'entreprise, Contact, pied de page.
+
+    Même fonctionnement que le site CV (abryckaert.github.io) :
+    - Textes : attribut data-i18n="cle" ; le texte affiché vient de
+      assets/js/i18n.js (en / fr / es). Le texte écrit ici est un secours.
+    - Comportements : assets/js/main.js. Styles : assets/css/style.css
+      (repris du CV, à ne pas modifier) + assets/css/company.css (propre
+      à ce site).
+    - Les « ?v=N » forcent les navigateurs à recharger le fichier :
+      augmenter N à chaque modification.
+   ======================================================================
+  -->
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta
+      name="description"
+      content="Anthony Bryckaert, ingénieur informatique freelance à Avignon : cybersécurité, intelligence artificielle, développement d'applications, systèmes et réseaux."
+    />
+
+    <meta name="theme-color" content="#ffffff" id="theme-color-meta" />
+
+    <!-- Thème clair / sombre, appliqué avant l'affichage pour éviter un flash blanc -->
+    <script>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f1620' : '#ffffff');
+      })();
+    </script>
+
+    <title>Entreprise Anthony Bryckaert</title>
+
+    <link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="assets/img/favicon-32.png" rel="icon" type="image/png" sizes="32x32" />
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+      rel="stylesheet"
+    />
+
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet" />
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
+
+    <link href="assets/css/style.css?v=1" rel="stylesheet" />
+    <link href="assets/css/company.css?v=6" rel="stylesheet" />
+  </head>
+
+  <body>
+    <i class="bi bi-list mobile-nav-toggle d-lg-none"></i>
+    <!-- ===== MENU LATÉRAL + SÉLECTEUR DE LANGUE ===== -->
+    <header id="header" class="d-flex flex-column justify-content-center">
+      <nav id="navbar" class="navbar nav-menu">
+        <ul>
+          <li>
+            <a href="#hero" class="nav-link scrollto active"
+              ><img src="assets/img/logo.jpeg" class="company-nav-logo" alt="" />
+              <span data-i18n="nav.home">Accueil</span></a
+            >
+          </li>
+          <li>
+            <a href="#services" class="nav-link scrollto"
+              ><i class="bx bx-briefcase"></i>
+              <span data-i18n="biz.nav.services">Services</span></a
+            >
+          </li>
+          <li>
+            <a href="#method" class="nav-link scrollto"
+              ><i class="bx bx-git-commit"></i>
+              <span data-i18n="biz.nav.method">Méthode</span></a
+            >
+          </li>
+          <li>
+            <a href="#about" class="nav-link scrollto"
+              ><i class="bx bx-user"></i>
+              <span data-i18n="biz.nav.about">À propos</span></a
+            >
+          </li>
+          <li>
+            <a href="#portfolio" class="nav-link scrollto"
+              ><i class="bx bx-book-content"></i>
+              <span data-i18n="biz.nav.work">Réalisations</span></a
+            >
+          </li>
+          <li>
+            <a href="#company-info" class="nav-link scrollto"
+              ><i class="bx bx-buildings"></i>
+              <span data-i18n="biz.nav.info">Entreprise</span></a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="nav-link scrollto"
+              ><i class="bx bx-envelope"></i>
+              <span data-i18n="nav.contact">Contact</span></a
+            >
+          </li>
+        </ul>
+      </nav>
+      <div class="language-selector-container">
+        <button
+          type="button"
+          id="theme-toggle"
+          data-i18n="theme.toggle"
+          title="Switch light / dark theme"
+          aria-label="Switch light / dark theme"
+        >
+          <i class="bx bx-moon" aria-hidden="true"></i>
+          <i class="bx bx-sun" aria-hidden="true"></i>
+        </button>
+        <select id="language-selector">
+          <option value="en">🇬🇧 English</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="es">🇪🇸 Español</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- ===== ACCUEIL (hero) =====
+         Nom, « Freelance IT · Avignon & à distance », accroche, bouton devis. -->
+    <section id="hero" class="d-flex flex-column justify-content-center">
+      <div class="container" data-aos="zoom-in" data-aos-delay="100" style="margin-top: 60px">
+        <h1>Entreprise Anthony Bryckaert</h1>
+        <p class="company-hero-kicker">
+          <span data-i18n="biz.hero.kicker">Freelance IT · Avignon &amp; à distance</span>
+        </p>
+        <p class="company-hero-tagline" data-i18n="biz.hero.tagline">
+          L'expertise IT flexible, quand vous en avez besoin.
+        </p>
+        <a
+          href="#contact"
+          class="btn btn-primary btn-lg d-flex align-items-center btn-oval scrollto"
+        >
+          <i class="bi bi-chat-dots me-2" style="font-size: 1.3em"></i>
+          <span style="padding-left: 5px" data-i18n="biz.hero.quote">Demander un devis</span>
+        </a>
+      </div>
+      <a href="#services" class="bi bi-chevron-down hero-scroll scrollto" aria-label="Services"></a>
+    </section>
+
+    <main id="main">
+      <!-- ===== SERVICES =====
+           Une carte par offre : icône, titre, description, mots-clés. -->
+      <section id="services" class="company-services-section">
+        <div class="container" data-aos="fade-up">
+          <div class="section-title">
+            <h2 data-i18n="biz.services.title">Services</h2>
+            <p data-i18n="biz.services.subtitle">
+              Quatre domaines d'expertise, pour les entreprises, associations et indépendants.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6 col-xl-3 d-flex" data-aos="fade-up" data-aos-delay="100">
+              <div class="card company-service-card w-100">
+                <div class="card-body">
+                  <div class="company-service-icon"><i class="bi bi-shield-check"></i></div>
+                  <h3 class="card-title" data-i18n="company.cybersecurity.title">Cybersécurité</h3>
+                  <p class="card-text" data-i18n="biz.cyber.short">
+                    Analyse de vulnérabilités, évaluation des risques, sécurisation des applications et des réseaux,
+                    revue de code et sensibilisation de vos équipes.
+                  </p>
+                  <ul class="company-tags">
+                    <li data-i18n="biz.cyber.tag1">Audit</li>
+                    <li>EBIOS RM</li>
+                    <li>SIEM</li>
+                    <li data-i18n="biz.cyber.tag2">Sensibilisation</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3 d-flex" data-aos="fade-up" data-aos-delay="200">
+              <div class="card company-service-card w-100">
+                <div class="card-body">
+                  <div class="company-service-icon"><i class="bi bi-cpu"></i></div>
+                  <h3 class="card-title" data-i18n="company.ai.title">Intelligence artificielle et automatisation</h3>
+                  <p class="card-text" data-i18n="biz.ai.short">
+                    Agents autonomes, systèmes RAG, chatbots et traitement automatique de documents.
+                    Automatisation de vos processus avec N8N et des API.
+                  </p>
+                  <ul class="company-tags">
+                    <li data-i18n="biz.ai.tag1">Agents IA</li>
+                    <li>RAG</li>
+                    <li>Chatbots</li>
+                    <li>N8N</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3 d-flex" data-aos="fade-up" data-aos-delay="300">
+              <div class="card company-service-card w-100">
+                <div class="card-body">
+                  <div class="company-service-icon"><i class="bi bi-code-slash"></i></div>
+                  <h3 class="card-title" data-i18n="company.development.title">Développement d'applications</h3>
+                  <p class="card-text" data-i18n="biz.dev.short">
+                    Applications web, logiciels et outils sur mesure : front-end, back-end, API, bases de données,
+                    Docker, tests, déploiement et maintenance.
+                  </p>
+                  <ul class="company-tags">
+                    <li>Web</li>
+                    <li>API</li>
+                    <li data-i18n="biz.dev.tag1">Bases de données</li>
+                    <li>Docker</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3 d-flex" data-aos="fade-up" data-aos-delay="400">
+              <div class="card company-service-card w-100">
+                <div class="card-body">
+                  <div class="company-service-icon"><i class="bi bi-hdd-network"></i></div>
+                  <h3 class="card-title" data-i18n="company.systems.title">Systèmes et réseaux informatiques</h3>
+                  <p class="card-text" data-i18n="biz.sys.short">
+                    Installation, administration et sécurisation de vos postes, serveurs et réseaux.
+                    Diagnostic d'incidents, supervision et support utilisateurs.
+                  </p>
+                  <ul class="company-tags">
+                    <li data-i18n="biz.sys.tag1">Réseaux</li>
+                    <li data-i18n="biz.sys.tag2">Postes de travail</li>
+                    <li data-i18n="biz.sys.tag3">Supervision</li>
+                    <li>Support</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MÉTHODE =====
+           Quatre étapes numérotées, de la prise de contact au suivi. -->
+      <section id="method" class="company-method section-bg">
+        <div class="container" data-aos="fade-up">
+          <div class="section-title">
+            <h2 data-i18n="biz.method.title">Méthode</h2>
+            <p data-i18n="biz.method.subtitle">Une démarche simple et transparente, du premier échange à la livraison.</p>
+          </div>
+
+          <ol class="row g-4 company-steps">
+            <li class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+              <div class="company-step">
+                <span class="company-step-num">01</span>
+                <h3 data-i18n="biz.step1.title">Échange</h3>
+                <p data-i18n="biz.step1.text">On discute de votre besoin, de votre contexte et de vos contraintes.</p>
+              </div>
+            </li>
+            <li class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+              <div class="company-step">
+                <span class="company-step-num">02</span>
+                <h3 data-i18n="biz.step2.title">Proposition</h3>
+                <p data-i18n="biz.step2.text">Vous recevez une proposition claire : périmètre, planning et devis.</p>
+              </div>
+            </li>
+            <li class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+              <div class="company-step">
+                <span class="company-step-num">03</span>
+                <h3 data-i18n="biz.step3.title">Réalisation</h3>
+                <p data-i18n="biz.step3.text">Le travail avance par étapes, avec des points réguliers pour valider ensemble.</p>
+              </div>
+            </li>
+            <li class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+              <div class="company-step">
+                <span class="company-step-num">04</span>
+                <h3 data-i18n="biz.step4.title">Livraison et suivi</h3>
+                <p data-i18n="biz.step4.text">Livraison documentée, puis maintenance et évolutions si vous le souhaitez.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== À PROPOS (pourquoi travailler avec moi) =====
+           Photo, présentation, points clés, logos des expériences passées. -->
+      <section id="about" class="about">
+        <div class="container" data-aos="fade-up">
+          <div class="section-title">
+            <h2 data-i18n="biz.about.title">Pourquoi moi</h2>
+          </div>
+
+          <div class="row">
+            <div class="col-lg-4">
+              <img src="assets/img/profile-image.jpg" class="img-fluid" alt="Anthony Bryckaert" />
+            </div>
+            <div class="col-lg-8 pt-4 pt-lg-0 content">
+              <h3 data-i18n="biz.about.subtitle">Un ingénieur, un interlocuteur unique</h3>
+              <p data-i18n="biz.about.text">
+                Ingénieur en informatique, j'ai travaillé en cybersécurité et en intelligence artificielle pour des
+                organisations exigeantes. Je mets aujourd'hui cette expérience au service de vos projets, avec un
+                seul interlocuteur du début à la fin.
+              </p>
+              <div class="row">
+                <div class="col-lg-6">
+                  <ul>
+                    <li>
+                      <i class="bi bi-chevron-right"></i>
+                      <strong data-i18n="biz.about.degree">Diplôme :</strong>
+                      <span data-i18n="about.degree.value">Ingénieur informatique</span>
+                    </li>
+                    <li>
+                      <i class="bi bi-chevron-right"></i>
+                      <strong data-i18n="biz.about.experience">Expérience :</strong>
+                      <span>OTAN · Capgemini · CS GROUP</span>
+                    </li>
+                    <li>
+                      <i class="bi bi-chevron-right"></i>
+                      <strong data-i18n="biz.about.languages">Langues :</strong>
+                      <span data-i18n="biz.about.languages.value">français, anglais, espagnol</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-lg-6">
+                  <ul>
+                    <li>
+                      <i class="bi bi-chevron-right"></i>
+                      <strong data-i18n="company.location">Localisation :</strong>
+                      <span data-i18n="company.location.value">Avignon, France - Services à distance disponibles</span>
+                    </li>
+                    <li>
+                      <i class="bi bi-chevron-right"></i>
+                      <strong data-i18n="company.status">Statut :</strong>
+                      <span data-i18n="company.status.value">Micro-entreprise française - Freelance</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="company-logos-label" data-i18n="biz.about.logos">Expériences précédentes</p>
+              <div class="company-logos">
+                <img src="assets/img/logos/nato.png" alt="NATO / OTAN" />
+                <img src="assets/img/logos/capgemini.png" alt="Capgemini" />
+                <img src="assets/img/logos/csgroup.png" alt="CS GROUP" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PORTFOLIO =====
+           Une carte = .portfolio-item (classe filter-web ou filter-app pour les filtres).
+           Dans chaque carte :
+             - <img> = image affichée sur la carte ;
+             - 1er lien .portfolio-lightbox.portfolio-more = bouton « Voir plus » ;
+             - liens .portfolio-lightbox cachés (display: none) = autres photos ;
+             - tous les liens d'un projet partagent le même data-gallery.
+           Les photos de ces liens servent aussi au diaporama au survol (main.js).
+           Images : assets/img/portfolio/. -->
+      <section id="portfolio" class="portfolio section-bg">
+        <div class="container" data-aos="fade-up">
+          <div class="section-title">
+            <h2 data-i18n="biz.work.title">Réalisations</h2>
+            <p data-i18n="biz.work.subtitle">
+              Here are all my projects, others are still in progress
+            </p>
+          </div>
+
+          <div class="row">
+            <div
+              class="col-lg-12 d-flex justify-content-center"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <ul id="portfolio-flters">
+                <li
+                  data-filter="*"
+                  class="filter-active"
+                  data-i18n="portfolio.filter.all"
+                >
+                  All
+                </li>
+                <li
+                  data-filter=".filter-app"
+                  data-i18n="portfolio.filter.software"
+                >
+                  Software
+                </li>
+                <li data-filter=".filter-web" data-i18n="portfolio.filter.web">
+                  Web
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            class="row portfolio-container"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="col-lg-4 col-md-6 portfolio-item filter-web">
+              <div class="portfolio-wrap">
+                <img
+                  src="assets/img/portfolio/t-one-1.webp"
+                  class="img-fluid"
+                  alt="T-ONE"
+                />
+                <div class="portfolio-info">
+                  <h4 data-i18n="portfolio.hr.title">
+                    Internal HR Management Tool
+                  </h4>
+                  <div class="portfolio-links">
+                    <a
+                      href="assets/img/portfolio/t-one-1.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox portfolio-more"
+                      data-i18n="portfolio.hr.lightbox"
+                      title="Detailed description of the project"
+                      ><span data-i18n="portfolio.seeMore">See more</span></a
+                    >
+                    <a
+                      href="assets/img/portfolio/t-one-2.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-3.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-4.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-5.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-6.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-7.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-8.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-9.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-10.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-11.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-12.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-13.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-14.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-15.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-16.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-17.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-18.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-19.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/t-one-20.webp"
+                      data-gallery="toneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="T-ONE"
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item filter-web">
+              <div class="portfolio-wrap">
+                <img
+                  src="assets/img/portfolio/lazone-1.webp"
+                  class="img-fluid"
+                  alt="LAZONE"
+                />
+                <div class="portfolio-info">
+                  <h4 data-i18n="portfolio.lazone.title">LAZONE</h4>
+                  <div class="portfolio-links">
+                    <a
+                      href="assets/img/portfolio/lazone-1.webp"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox portfolio-more"
+                      data-i18n="portfolio.lazone.lightbox"
+                      title="Custom e-commerce marketplace with authentication, product catalog, cart, favorites, comments, orders and admin back office"
+                      ><span data-i18n="portfolio.seeMore">See more</span></a
+                    >
+                    <a
+                      href="assets/img/portfolio/lazone-2.webp"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-3.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-4.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-5.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-6.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-7.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-8.webp"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-9.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-10.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-11.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-12.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-13.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-14.webp"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-15.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-16.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-17.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-18.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/lazone-19.png"
+                      data-gallery="lazoneGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="LAZONE"
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item filter-web">
+              <div class="portfolio-wrap">
+                <img
+                  src="assets/img/portfolio/bimmer-buyer-1.webp"
+                  class="img-fluid"
+                  alt="Bimmer Buyer"
+                />
+                <div class="portfolio-info">
+                  <h4 data-i18n="portfolio.bimmer.title">Bimmer Buyer</h4>
+                  <div class="portfolio-links">
+                    <a
+                      href="assets/img/portfolio/bimmer-buyer-1.webp"
+                      data-gallery="bimmerBuyerGallery"
+                      class="portfolio-lightbox portfolio-more"
+                      data-i18n="portfolio.bimmer.lightbox"
+                      title="Node.js / Express / MySQL application with a back office and OWASP-based security"
+                      ><span data-i18n="portfolio.seeMore">See more</span></a
+                    >
+                    <a
+                      href="assets/img/portfolio/bimmer-buyer-2.webp"
+                      data-gallery="bimmerBuyerGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Bimmer Buyer"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/bimmer-buyer-3.webp"
+                      data-gallery="bimmerBuyerGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Bimmer Buyer"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/bimmer-buyer-4.webp"
+                      data-gallery="bimmerBuyerGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Bimmer Buyer"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/bimmer-buyer-5.webp"
+                      data-gallery="bimmerBuyerGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Bimmer Buyer"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/bimmer-buyer-6.webp"
+                      data-gallery="bimmerBuyerGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Bimmer Buyer"
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item filter-web">
+              <div class="portfolio-wrap">
+                <img
+                  src="assets/img/portfolio/levigneux-1.webp"
+                  class="img-fluid"
+                  alt="Le Vigneux Vin"
+                />
+                <div class="portfolio-info">
+                  <h4 data-i18n="portfolio.levigneux.title">Le Vigneux Vin</h4>
+                  <div class="portfolio-links">
+                    <a
+                      href="assets/img/portfolio/levigneux-1.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox portfolio-more"
+                      data-i18n="portfolio.levigneux.lightbox"
+                      title="Website created with ASP.NET, enabling the winemaker to add and manage their wines"
+                      ><span data-i18n="portfolio.seeMore">See more</span></a
+                    >
+                    <a
+                      href="assets/img/portfolio/levigneux-2.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-3.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-4.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-5.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-6.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-7.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-8.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-9.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-10.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-11.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-12.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-13.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-14.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-15.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-16.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-17.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-18.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-19.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                    <a
+                      href="assets/img/portfolio/levigneux-20.webp"
+                      data-gallery="levigneuxGallery"
+                      class="portfolio-lightbox"
+                      style="display: none"
+                      title="Le Vigneux Vin"
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item filter-web">
+              <div class="portfolio-wrap">
+                <img
+                  src="assets/img/portfolio/siteWebAepf.png"
+                  class="img-fluid"
+                  alt
+                />
+                <div class="portfolio-info">
+                  <h4 data-i18n="portfolio.aepf.title">
+                    Website for Polynesian Association
+                  </h4>
+                  <div class="portfolio-links">
+                    <a
+                      href="assets/img/portfolio/siteWebAepf.png"
+                      data-gallery="portfolioGallery"
+                      class="portfolio-lightbox portfolio-more"
+                      data-i18n="portfolio.aepf.lightbox"
+                      title="Website developed with Silex, an open-source website maker"
+                      ><span data-i18n="portfolio.seeMore">See more</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item filter-app">
+              <div class="portfolio-wrap">
+                <img
+                  src="assets/img/portfolio/pikawa.gif"
+                  class="img-fluid"
+                  alt
+                />
+                <div class="portfolio-info">
+                  <h4 data-i18n="portfolio.pikawa.title">
+                    Connected Coffee Machine "Pikawa"
+                  </h4>
+                  <div class="portfolio-links">
+                    <a
+                      href="assets/img/portfolio/pikawa.gif"
+                      data-gallery="portfolioGallery"
+                      class="portfolio-lightbox portfolio-more"
+                      data-i18n="portfolio.pikawa.lightbox"
+                      title="Developed in C++ with QT Creator framework during my 2-year diploma project"
+                      ><span data-i18n="portfolio.seeMore">See more</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===== INFORMATIONS DE L'ENTREPRISE =====
+           Statut, numéros SIREN / SIRET, LinkedIn. -->
+      <section id="company-info" class="company-info">
+        <div class="container" data-aos="fade-up">
+          <div class="section-title">
+            <h2 data-i18n="company.information.title">Informations de l'entreprise</h2>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-sm-6 col-lg-3 d-flex">
+              <div class="company-info-item w-100">
+                <i class="bi bi-briefcase" aria-hidden="true"></i>
+                <h3 data-i18n="company.status">Statut :</h3>
+                <p data-i18n="company.status.value">Micro-entreprise française - Freelance</p>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 d-flex">
+              <div class="company-info-item w-100">
+                <i class="bi bi-building" aria-hidden="true"></i>
+                <h3 data-i18n="company.siren">SIREN :</h3>
+                <p>109 131 110</p>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 d-flex">
+              <div class="company-info-item w-100">
+                <i class="bi bi-upc" aria-hidden="true"></i>
+                <h3 data-i18n="company.siret">SIRET :</h3>
+                <p>109 131 110 00016</p>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 d-flex">
+              <div class="company-info-item w-100">
+                <i class="bi bi-linkedin" aria-hidden="true"></i>
+                <h3>LinkedIn :</h3>
+                <p>
+                  <a href="https://www.linkedin.com/in/anthony-bryckaert-a482621b7/" target="_blank" rel="noopener"
+                    >Anthony Bryckaert</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CONTACT + INFORMATIONS DE L'ENTREPRISE ===== -->
+      <section id="contact" class="contact">
+        <div class="container" data-aos="fade-up">
+          <div class="section-title">
+            <h2 data-i18n="contact.title">Contact</h2>
+          </div>
+
+          <div class="company-cta" data-aos="zoom-in">
+            <div>
+              <h3 data-i18n="biz.cta.title">Parlons de votre projet</h3>
+              <p data-i18n="biz.cta.text">Décrivez votre besoin en quelques lignes : je reviens vers vous avec une proposition.</p>
+            </div>
+            <a
+              class="btn btn-light btn-lg company-cta-btn"
+              href="mailto:bryckaert.anthony@gmail.com?subject=Demande%20de%20devis"
+              ><i class="bi bi-envelope me-2"></i><span data-i18n="biz.hero.quote">Demander un devis</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="company-footer">
+      <div class="container">
+        <!-- Coordonnées (mêmes textes que la section Contact) -->
+        <ul class="company-footer-contact">
+          <li>
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+            <strong data-i18n="contact.email">Email :</strong>
+            <a href="mailto:bryckaert.anthony@gmail.com">bryckaert.anthony@gmail.com</a>
+          </li>
+          <li>
+            <i class="bi bi-phone" aria-hidden="true"></i>
+            <strong data-i18n="contact.call">Téléphone :</strong>
+            <a href="tel:+33781755907">+33 7 81 75 59 07</a>
+          </li>
+          <li>
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <strong data-i18n="contact.location">Localisation :</strong>
+            <span data-i18n="company.location.value">Avignon, France - Services à distance disponibles</span>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"
+      ><i class="bi bi-arrow-up-short"></i
+    ></a>
+
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="assets/vendor/aos/aos.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+    <script src="assets/js/i18n.js?v=9"></script>
+    <script src="assets/js/main.js?v=2"></script>
+  </body>
+</html>
